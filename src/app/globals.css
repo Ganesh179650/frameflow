@@ -2,26 +2,139 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Light theme — deep navy text on cool white surfaces */
+    --background: 220 30% 98%;
+    --foreground: 222 47% 11%;
+    --surface: 0 0% 100%;
+    --surface-raised: 220 25% 96%;
+    --surface-glass: 0 0% 100% / 0.72;
+    --border: 220 20% 88%;
+    --border-strong: 220 18% 78%;
+    --muted: 220 20% 94%;
+    --muted-foreground: 220 12% 42%;
+    --accent: 217 91% 50%;
+    --accent-foreground: 0 0% 100%;
+    --accent-soft: 217 91% 94%;
+    --ring: 217 91% 50%;
+    --success: 152 60% 35%;
+    --success-soft: 152 60% 93%;
+    --warning: 32 92% 42%;
+    --warning-soft: 38 95% 93%;
+    --danger: 0 72% 48%;
+    --danger-soft: 0 80% 95%;
+    --info: 205 90% 45%;
+    --info-soft: 205 90% 94%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 222 47% 16%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 220 20% 92%;
+    --secondary-foreground: 222 47% 16%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 98%;
+    --input: 220 20% 85%;
+    --radius: 0.625rem;
+    --shadow-card: 0 1px 2px hsl(222 47% 11% / 0.06), 0 4px 16px hsl(222 47% 11% / 0.06);
+    --shadow-pop: 0 8px 30px hsl(222 47% 11% / 0.14);
+    --glass-blur: 14px;
+  }
+
+  .dark {
+    /* Dark theme — deep navy surfaces, vivid indigo accent */
+    --background: 224 45% 7%;
+    --foreground: 220 20% 94%;
+    --surface: 224 40% 10%;
+    --surface-raised: 224 38% 13%;
+    --surface-glass: 224 40% 12% / 0.62;
+    --border: 224 30% 20%;
+    --border-strong: 224 28% 28%;
+    --muted: 224 32% 16%;
+    --muted-foreground: 220 14% 62%;
+    --accent: 243 75% 66%;
+    --accent-foreground: 224 60% 8%;
+    --accent-soft: 243 60% 20%;
+    --ring: 243 75% 66%;
+    --success: 152 55% 50%;
+    --success-soft: 152 50% 14%;
+    --warning: 38 92% 58%;
+    --warning-soft: 38 70% 16%;
+    --danger: 0 80% 62%;
+    --danger-soft: 0 60% 18%;
+    --info: 205 90% 62%;
+    --info-soft: 205 60% 18%;
+    --card: 224 40% 10%;
+    --card-foreground: 220 20% 94%;
+    --popover: 224 38% 12%;
+    --popover-foreground: 220 20% 94%;
+    --primary: 224 60% 8%;
+    --primary-foreground: 220 20% 96%;
+    --secondary: 224 30% 18%;
+    --secondary-foreground: 220 20% 92%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --input: 224 28% 24%;
+    --shadow-card: 0 1px 2px hsl(224 60% 2% / 0.4), 0 8px 24px hsl(224 60% 2% / 0.35);
+    --shadow-pop: 0 12px 40px hsl(224 60% 2% / 0.55);
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  ::selection {
+    @apply bg-accent/25;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .glass {
+    background: hsl(var(--surface-glass));
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+  }
+  .glass-card {
+    @apply glass border border-border/70;
+    box-shadow: var(--shadow-card);
+  }
+  .text-gradient-accent {
+    background: linear-gradient(120deg, hsl(var(--accent)), hsl(var(--info)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .grid-pattern {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.35) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.35) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border-strong)) transparent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
