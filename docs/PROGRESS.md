@@ -25,3 +25,32 @@ Built:
 
 Remains: backend + auth (Phase 2), all feature pages (Phase 3), AI (Phase 4),
 test hardening (Phase 5), CI/CD + deploy docs (Phase 6).
+
+## Phase 2 — Backend, auth, protected routes — DONE
+
+Built:
+- src/lib/env.ts (Zod-validated env incl. optional GROQ_API_KEY/GROQ_MODEL fallback),
+  db.ts (cached Mongoose connection), rate-limit.ts (sliding window), jwt.ts
+  (jose HS256, httpOnly+Secure+SameSite=Lax cookie), auth.ts (requireUser/requireRole,
+  consistent {error:{code,message}} helpers), password.ts (bcrypt + invite codes),
+  activity.ts, serialize.ts, api-client.ts, validators.ts (all Zod schemas)
+- Models: Organization, User(role), Client, Project, Task, ReviewItem, Conversation,
+  ActivityEvent — all org-scoped with indexes
+- API: POST /api/auth/register|login|logout, GET/PATCH/DELETE /api/auth/me,
+  GET/POST /api/auth/invite (admin), POST /api/auth/join, GET /api/health
+- middleware.ts: UX-only redirect of protected paths to /login?next=…
+- Real login + register pages (RHF + Zod, inline errors, password strength meter,
+  demo-account button)
+- scripts/seed.ts: idempotent demo org + admin/member, 8 clients, 14 projects,
+  ~60 tasks, 20 review items (realistic agency content)
+- Unit tests: validators, rate limiter, JWT roundtrip/tamper, requireUser/requireRole
+  (24 tests passing)
+
+Bugs found & fixed:
+- jose rejected TextEncoder Uint8Array under jsdom → node-env pragma for jwt test
+- stale tsbuildinfo masked a target error → cleared, added ES2022 target
+- seed enum typing → added literal types to templates
+- eslint unused-var on destructured confirmPassword / unused request params
+
+Remains: REST APIs for projects/tasks/reviews/clients/analytics (Phase 3),
+AI routes (Phase 4), e2e (Phase 5), CI/CD (Phase 6).

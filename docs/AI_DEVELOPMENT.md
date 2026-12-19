@@ -32,3 +32,30 @@ sidebar collapse + mobile Sheet behaviour checked at breakpoints.
 
 **Limitations noted.** Seed data, auth, and all feature pages are Phase 2–3
 work; dashboard currently renders skeleton placeholders.
+
+## Phase 2 — Backend, auth, protected routes
+
+**Approach.** Implemented the multi-tenant backend exactly per brief: org-scoped
+Mongoose models, jose JWT in httpOnly cookie, bcryptjs hashing, Zod validation on
+every input, sliding-window rate limiter, requireUser/requireRole helpers, and a
+seed script. Login/register built with RHF + zodResolver.
+
+**What AI generated.** All models, route handlers, validators, auth lib, seed
+script, auth pages, unit tests.
+
+**Reviewed.** Error envelope consistency ({error:{code,message}}), cookie flags,
+org scoping on every query, generic credential errors + dummy bcrypt compare to
+reduce user enumeration and timing leaks, invite-code flow for members.
+
+**Real bugs found & fixes.**
+1. jose v6 rejected the TextEncoder-produced Uint8Array inside jsdom (realm
+   mismatch) → marked jwt.test.ts `@vitest-environment node`.
+2. Stale tsconfig.tsbuildinfo hid a Map-iteration target error → deleted build
+   info, added `"target": "ES2022"`.
+3. Seed script enum literals widened to string → added explicit union types.
+4. ESLint flagged unused destructure/params → cleaned up.
+
+**User addition.** User supplied a Groq API key; stored in gitignored
+`.env.local` as `GROQ_API_KEY` and added as an optional env var + documented
+fallback provider slot (brief still mandates Gemini as primary — Phase 4 will
+use Gemini when GEMINI_API_KEY is set, Groq otherwise).
