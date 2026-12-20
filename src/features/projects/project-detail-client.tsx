@@ -20,6 +20,7 @@ import { formatDate, formatRelative } from "@/lib/utils";
 import { ProjectFormDialog } from "@/features/projects/project-form-dialog";
 import { TaskFormDialog } from "@/features/tasks/task-form-dialog";
 import { ReviewFormDialog } from "@/features/reviews/review-form-dialog";
+import { ReportCard } from "@/features/assistant/report-card";
 import { Pencil, Plus, ArrowLeft, CheckSquare, MessageSquareWarning } from "lucide-react";
 
 interface ActivityEvent {
@@ -123,6 +124,8 @@ export default function ProjectDetailClient({ projectId }: { projectId: string }
       {p.description ? (
         <Card><CardContent className="p-5 text-sm text-muted-foreground">{p.description}</CardContent></Card>
       ) : null}
+
+      <ReportCard projectId={projectId} projectName={p.name} />
 
       <Tabs defaultValue="tasks">
         <TabsList>
