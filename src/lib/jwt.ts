@@ -6,7 +6,11 @@ import { SESSION_COOKIE } from "@/lib/jwt-constants";
 export { SESSION_COOKIE };
 const MAX_AGE_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
-const secret = new TextEncoder().encode(env.JWT_SECRET);
+let cachedSecret: Uint8Array | null = null;
+function getSecret(): Uint8Array {
+  if (!cachedSecret) cachedSecret = new TextEncoder().encode(env.JWT_SECRET);
+  return cachedSecret;
+}
 
 export interface SessionPayload {
   sub: string; // user id
@@ -21,12 +25,12 @@ export async function signSession(payload: SessionPayload): Promise<string> {
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime(`${MAX_AGE_SECONDS}s`)
-    .sign(secret);
+    .sign(getSecret());
 }
 
 export async function verifySession(token: string): Promise<SessionPayload | null> {
   try {
-    const { payload } = await jwtVerify(token, secret);
+    const { payload } = await jwtVerify(token, getSecret());
     if (
       typeof payload.sub !== "string" ||
       typeof payload.org !== "string" ||
