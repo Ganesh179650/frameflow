@@ -109,3 +109,16 @@ Bugs found & fixed:
 - Lint: unused imports, unescaped apostrophe, prefer-const
 
 Remains: Phase 5 testing/perf/security, Phase 6 CI/CD + deploy docs.
+
+## Phase 5 — Testing, performance, security (done)
+- 64 unit/component tests (validators, auth, jwt, rate-limit, csv,
+  api-authz org-scoping, ai json/provider/components)
+- 32 Playwright e2e tests ×2 viewports; in-memory MongoDB + seeded prod
+  build via scripts/e2e-server.mjs; axe WCAG scans clean
+- Security headers in next.config.mjs; markdown sanitization verified
+- recharts dynamically imported (dashboard first-load JS reduced)
+- Bugs fixed: register inviteCode, populate MissingSchemaError ×7,
+  dev CSP, accent contrast, seed env hoisting, e2e rate-limit flake
+- docs/TESTING_REPORT.md; npm audit findings documented (devDeps/Next14)
+
+Remains: Phase 6 CI/CD, Render blueprint, README, demo script, final verify.
