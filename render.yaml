@@ -1,0 +1,29 @@
+# Render Blueprint — Frameflow
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: frameflow
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: NEXT_PUBLIC_APP_URL
+        sync: false
+    # NOTE: after first deploy, set NEXT_PUBLIC_APP_URL to the service URL
+    # (https://frameflow.onrender.com) and redeploy so auth redirects are correct.
