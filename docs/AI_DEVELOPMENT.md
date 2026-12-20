@@ -59,3 +59,31 @@ reduce user enumeration and timing leaks, invite-code flow for members.
 `.env.local` as `GROQ_API_KEY` and added as an optional env var + documented
 fallback provider slot (brief still mandates Gemini as primary — Phase 4 will
 use Gemini when GEMINI_API_KEY is set, Groq otherwise).
+
+## Phase 3 — Core dashboard features
+
+**Approach.** Built all org-scoped REST endpoints first (Zod-validated,
+consistent error envelopes, rate-limited, requireUser/requireRole on every
+handler), then the UI on top with TanStack Query hooks per feature folder.
+
+**What AI generated.** All API routes, serializers, feature query hooks,
+page clients (projects table/grid, tasks table+board, reviews list,
+project detail tabs, settings), dialogs, CSV util, tests.
+
+**Reviewed.** Every query filters by organization id from the JWT session —
+verified no route accepts an org id from the client. DELETE on projects/tasks
+requires admin role. Optimistic updates snapshot & restore query caches on
+failure. Board uses accessible "Move to" menus (no dnd-kit) per keyboard-nav
+requirement.
+
+**Real bugs found & fixes.**
+1. `z.coerce.number()` broke RHF resolver typing → switched to `z.number()`
+   with `valueAsNumber`.
+2. Mongoose `.lean()` populate results don't match declared types → cast via
+   `unknown`.
+3. Dashboard KPI badge referenced a key outside the KPI array → removed.
+4. Lint caught unused imports across new files → cleaned.
+
+**Noted for Phase 5.** Dashboard statically imports recharts (~265 kB first
+load) — will convert to next/dynamic. Tasks board fetches up to 100 rows for
+the board view; fine for seeded scale, documented as a limitation.

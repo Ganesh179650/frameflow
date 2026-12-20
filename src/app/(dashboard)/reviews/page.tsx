@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/common/page-header";
-import { EmptyState } from "@/components/common/empty-state";
-import { MessageSquareWarning } from "lucide-react";
+import { Suspense } from "react";
+import ReviewsPageClient from "@/features/reviews/reviews-page-client";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = { title: "UI Reviews" };
 
 export default function ReviewsPage() {
   return (
-    <div className="space-y-6">
-      <PageHeader title="UI Reviews" description="Design and QA feedback across all projects" />
-      <EmptyState
-        title="No review items yet"
-        description="Log design feedback here and resolve it with your team."
-        actionLabel="New review item"
-        icon={<MessageSquareWarning className="h-6 w-6" />}
-      />
-    </div>
+    <Suspense fallback={<div className="space-y-3">{Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-28 w-full" />)}</div>}>
+      <ReviewsPageClient />
+    </Suspense>
   );
 }

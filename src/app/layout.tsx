@@ -17,6 +17,13 @@ export const metadata: Metadata = {
   },
   description:
     "Frameflow helps web and UI agencies manage clients, projects, tasks and design review feedback — with an AI assistant grounded in your real project data.",
+  openGraph: {
+    title: "Frameflow — AI-powered project & UI review management",
+    description:
+      "One workspace for agency delivery: projects, tasks, UI reviews and an AI assistant grounded in your data.",
+    type: "website",
+    siteName: "Frameflow",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

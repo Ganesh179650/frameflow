@@ -54,3 +54,35 @@ Bugs found & fixed:
 
 Remains: REST APIs for projects/tasks/reviews/clients/analytics (Phase 3),
 AI routes (Phase 4), e2e (Phase 5), CI/CD (Phase 6).
+
+## Phase 3 — Core dashboard features — DONE
+
+Built:
+- REST APIs: GET /api/clients (+POST), GET/POST /api/projects,
+  GET/PATCH/DELETE /api/projects/[id] (DELETE admin-only, cascades tasks+reviews),
+  GET/POST /api/tasks, PATCH/DELETE /api/tasks/[id], GET/POST /api/reviews,
+  PATCH /api/reviews/[id], GET /api/analytics/summary, GET /api/activity
+- Dashboard: KPI cards, Recharts area chart (2W/4W range), health donut,
+  tasks-by-status bar chart, deadlines list, recent activity — TanStack Query
+- Projects page: grid/table toggle, debounced search, status/health/client
+  filters, sort, pagination, URL-synced params, create/edit dialog, delete
+  confirm, CSV export
+- Project detail: overview stats, members, tabs (Tasks/UI Reviews/Activity),
+  inline edit + add task/review actions
+- Tasks page: TanStack Table + board view, filters, bulk select + bulk status
+  change, optimistic "Move to" with rollback, pagination, URL params
+- Reviews page: severity/status filters, create form, resolve/reopen with
+  optimistic UI + rollback, toasts
+- Settings: profile update, theme toggle, change password, org members +
+  admin invite code with copy
+- error.tsx per dashboard group, per-page metadata, OG tags
+- Tests: csv util, common components (33 total passing)
+
+Bugs found & fixed:
+- zod coerce.number + RHF resolver type mismatch → explicit z.number + valueAsNumber
+- Mongoose populate types → unknown casts
+- Unused imports flagged by lint
+- Removed unreachable criticalReviews badge (KPIs list didn't include it)
+
+Remains: AI features (Phase 4), dynamic-import charts + perf (Phase 5),
+CI/CD + deploy docs (Phase 6).
