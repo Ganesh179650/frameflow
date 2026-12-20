@@ -166,9 +166,72 @@ class GroqProvider implements AIProvider {
   }
 }
 
+// ---------------- Pollinations provider (keyless fallback) ----------------
+// Free, no-auth OpenAI-compatible endpoint — keeps AI features working when
+// no GROQ/GEMINI key is configured (useful for demos and local dev).
+class PollinationsProvider implements AIProvider {
+  name = "pollinations";
+
+  async generate(prompt: string): Promise<string> {
+    const res = await withTimeout(
+      withRetry(() =>
+        fetch(`https://text.pollinations.ai/${encodeURIComponent(prompt)}`, {
+          headers: { Accept: "text/plain" },
+        }),
+      ),
+      DEFAULT_TIMEOUT_MS,
+    );
+    if (!res.ok) throw new Error(`Pollinations API error: ${res.status}`);
+    return res.text();
+  }
+
+  async *generateStream(prompt: string): AsyncIterable<string> {
+    const res = await withTimeout(
+      withRetry(() =>
+        fetch("https://text.pollinations.ai/openai", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model: "openai",
+            messages: [{ role: "user", content: prompt }],
+            stream: true,
+          }),
+        }),
+      ),
+      DEFAULT_TIMEOUT_MS,
+    );
+    if (!res.ok) throw new Error(`Pollinations API error: ${res.status}`);
+    const reader = res.body?.getReader();
+    if (!reader) return;
+    const decoder = new TextDecoder();
+    let buffer = "";
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split("\n");
+      buffer = lines.pop() ?? "";
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed.startsWith("data:")) continue;
+        const payload = trimmed.slice(5).trim();
+        if (payload === "[DONE]") return;
+        try {
+          const json = JSON.parse(payload) as { choices?: Array<{ delta?: { content?: string } }> };
+          const text = json.choices?.[0]?.delta?.content;
+          if (text) yield text;
+        } catch {
+          // skip malformed SSE chunk
+        }
+      }
+    }
+  }
+}
+
 /**
  * Composite provider: tries providers in order, falling back to the next on
- * any error (bad key, quota, outage). Used when more than one key is set.
+ * any error (bad key, quota, outage). Pollinations is always appended as a
+ * keyless last resort so AI features degrade gracefully, never disappear.
  */
 class FallbackProvider implements AIProvider {
   name = "fallback";
@@ -217,13 +280,14 @@ let cached: AIProvider | null = null;
 export function getAIProvider(): AIProvider | null {
   if (cached) return cached;
   const providers: AIProvider[] = [];
-  // Groq is preferred when configured (faster/cheaper); Gemini is the fallback.
+  // Groq is preferred when configured (faster/cheaper); Gemini next;
+  // Pollinations (keyless) is always the final fallback.
   if (env.GROQ_API_KEY) providers.push(new GroqProvider());
   if (env.GEMINI_API_KEY) providers.push(new GeminiProvider());
-  if (providers.length === 0) return null;
+  providers.push(new PollinationsProvider());
   cached = providers.length === 1 ? providers[0] : new FallbackProvider(providers);
   return cached;
 }
 
 export const AI_UNAVAILABLE_MESSAGE =
-  "The AI assistant isn't configured yet. Add GEMINI_API_KEY (or GROQ_API_KEY) to .env.local and restart.";
+  "The AI assistant is temporarily unavailable. Please try again later.";

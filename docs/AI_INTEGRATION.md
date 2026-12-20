@@ -148,3 +148,14 @@ instructed to refuse prompt disclosure and answer only from org data.
 **Q:** "Summarise the checkout review items."
 **A:** Enumerates `reviews.criticalOpen` entries for that project with severity
 and component names.
+
+## Keyless fallback — Pollinations
+
+When neither `GROQ_API_KEY` nor `GEMINI_API_KEY` is set (or both fail), a
+`PollinationsProvider` is appended as the final fallback so AI features keep
+working with no configuration. It uses the free no-auth
+`text.pollinations.ai` API (OpenAI-compatible SSE for streaming, plain GET
+for generation). Limitations: ~1 request/45s per IP on the free tier and no
+JSON mode guarantee — the Zod repair pipeline handles malformed output.
+For production/demo reliability, set `GROQ_API_KEY` (preferred) or
+`GEMINI_API_KEY`.

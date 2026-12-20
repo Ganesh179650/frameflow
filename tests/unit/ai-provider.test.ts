@@ -87,7 +87,9 @@ describe("GeminiProvider (mocked SDK)", () => {
       response: { text: () => "hello world" },
     });
     const provider = getAIProvider();
-    expect(provider?.name).toBe("gemini");
+    // Gemini is configured in the mock env; Pollinations is appended as the
+    // keyless fallback, so the composite provider is used.
+    expect(["gemini", "fallback"]).toContain(provider?.name);
     const out = await provider!.generate("say hi");
     expect(out).toBe("hello world");
   });
