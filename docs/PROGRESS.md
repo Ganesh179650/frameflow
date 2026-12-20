@@ -86,3 +86,26 @@ Bugs found & fixed:
 
 Remains: AI features (Phase 4), dynamic-import charts + perf (Phase 5),
 CI/CD + deploy docs (Phase 6).
+
+## Phase 4 — AI features (done)
+- src/lib/ai: provider abstraction (Gemini primary, Groq fallback composite),
+  org-scoped snapshot grounding, prompt templates with injection defenses,
+  JSON extract/repair + Zod validation
+- POST /api/ai/chat: SSE streaming, per-user rate limit, history persisted
+  in MongoDB; GET/DELETE /api/ai/conversations[/:id]
+- POST /api/ai/report: client status report (JSON, repair+retry once),
+  tone selector, .md download on project detail page
+- POST /api/ai/ticket: review → structured dev ticket dialog on reviews page
+- Assistant UI: streaming tokens w/ aria-live, stop/regenerate/copy,
+  sanitized markdown (marked+DOMPurify), suggested prompts, conversation
+  sidebar, project-context selector
+- docs/AI_INTEGRATION.md; unit tests for JSON pipeline + provider retry
+  (52 tests total passing)
+
+Bugs found & fixed:
+- Object.fromEntries on plain Record → wrapped in Object.entries (TS)
+- Regenerate flow initially corrupted message history → slice to last
+  user message instead
+- Lint: unused imports, unescaped apostrophe, prefer-const
+
+Remains: Phase 5 testing/perf/security, Phase 6 CI/CD + deploy docs.
