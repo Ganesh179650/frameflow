@@ -4,7 +4,8 @@ services:
   - type: web
     name: frameflow
     runtime: node
-    plan: starter
+    # standard (2 GB) recommended: `next build` can exceed the 512 MB starter plan
+    plan: standard
     buildCommand: npm ci && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
