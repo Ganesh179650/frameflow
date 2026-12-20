@@ -16,11 +16,11 @@ export const metadata: Metadata = {
     template: "%s · Frameflow",
   },
   description:
-    "Frameflow helps web and UI agencies manage clients, projects, tasks and design review feedback — with an AI assistant grounded in your real project data.",
+    "Frameflow helps web and UI agencies manage clients, projects, tasks and design review feedback — all in one workspace.",
   openGraph: {
     title: "Frameflow — AI-powered project & UI review management",
     description:
-      "One workspace for agency delivery: projects, tasks, UI reviews and an AI assistant grounded in your data.",
+      "One workspace for agency delivery: clients, projects, tasks and UI reviews.",
     type: "website",
     siteName: "Frameflow",
   },

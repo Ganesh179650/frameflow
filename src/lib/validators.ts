@@ -131,21 +131,6 @@ export const reviewQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(100).default(20),
 });
 
-// ---------- AI ----------
-export const chatSchema = z.object({
-  message: z.string().trim().min(1, "Message is required").max(4000),
-  conversationId: z.string().optional(),
-});
-
-export const reportSchema = z.object({
-  projectId: z.string().min(1, "Project is required"),
-  tone: z.enum(["professional", "friendly", "executive"]).default("professional"),
-});
-
-export const ticketSchema = z.object({
-  reviewId: z.string().min(1, "Review item is required"),
-});
-
 // ---------- Pagination helpers ----------
 export const paginationSchema = z.object({
   page: z.coerce.number().int().min(1).default(1),

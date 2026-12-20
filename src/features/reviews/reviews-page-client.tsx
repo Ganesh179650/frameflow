@@ -6,7 +6,6 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useReviews, type ReviewItem, type ReviewListResponse } from "@/features/reviews/queries";
 import { useProjects } from "@/features/projects/queries";
 import { ReviewFormDialog } from "@/features/reviews/review-form-dialog";
-import { TicketDialog } from "@/features/assistant/ticket-dialog";
 import { PageHeader } from "@/components/common/page-header";
 import { SeverityBadge, StatusBadge } from "@/components/common/status-badge";
 import { EmptyState } from "@/components/common/empty-state";
@@ -153,7 +152,6 @@ export default function ReviewsPageClient() {
                     ) : null}
                   </div>
                   <div className="flex shrink-0 gap-2">
-                    <TicketDialog reviewId={r.id} component={r.component} />
                     {r.status === "resolved" || r.status === "wont-fix" ? (
                       <Button variant="outline" size="sm" onClick={() => setStatus(r, "open")}>
                         <RotateCcw className="h-3.5 w-3.5" /> Reopen

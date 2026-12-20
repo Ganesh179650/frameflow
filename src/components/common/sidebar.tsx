@@ -7,7 +7,6 @@ import {
   FolderKanban,
   CheckSquare,
   MessageSquareWarning,
-  Sparkles,
   Settings,
   Workflow,
 } from "lucide-react";
@@ -18,7 +17,6 @@ export const NAV_ITEMS = [
   { href: "/projects", label: "Projects", icon: FolderKanban },
   { href: "/tasks", label: "Tasks", icon: CheckSquare },
   { href: "/reviews", label: "UI Reviews", icon: MessageSquareWarning },
-  { href: "/assistant", label: "AI Assistant", icon: Sparkles },
 ] as const;
 
 interface SidebarProps {
@@ -56,15 +54,21 @@ export function Sidebar({ collapsed = false, onNavigate }: SidebarProps) {
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                "group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200",
                 active
                   ? "bg-accent-soft text-accent"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                  : "text-muted-foreground hover:translate-x-0.5 hover:bg-muted hover:text-foreground",
                 collapsed && "justify-center px-0",
               )}
               title={collapsed ? label : undefined}
             >
-              <Icon className="h-4 w-4 shrink-0" />
+              <span
+                className={cn(
+                  "absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-full bg-accent transition-all duration-200",
+                  active ? "opacity-100" : "opacity-0 group-hover:opacity-40",
+                )}
+              />
+              <Icon className={cn("h-4 w-4 shrink-0 transition-transform duration-200", !active && "group-hover:scale-110")} />
               {!collapsed && label}
             </Link>
           );
@@ -77,10 +81,10 @@ export function Sidebar({ collapsed = false, onNavigate }: SidebarProps) {
           onClick={onNavigate}
           aria-current={pathname.startsWith("/settings") ? "page" : undefined}
           className={cn(
-            "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+            "group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200",
             pathname.startsWith("/settings")
               ? "bg-accent-soft text-accent"
-              : "text-muted-foreground hover:bg-muted hover:text-foreground",
+              : "text-muted-foreground hover:translate-x-0.5 hover:bg-muted hover:text-foreground",
             collapsed && "justify-center px-0",
           )}
           title={collapsed ? "Settings" : undefined}

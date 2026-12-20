@@ -137,3 +137,14 @@ Remains: Phase 6 CI/CD, Render blueprint, README, demo script, final verify.
   (dashboard first-load JS 265→123 kB after recharts split)
 
 ALL PHASES COMPLETE.
+
+## Post-submission update — AI removed, UI restyled
+- AI feature fully removed per request: `/assistant` page, `/api/ai/*`
+  routes, `src/lib/ai`, `src/features/assistant`, Conversation model,
+  AI env vars (GEMINI/GROQ), `@google/generative-ai` dep, AI docs/tests.
+- Marketing copy, sidebar nav, middleware, breadcrumbs, robots updated.
+- UI restyled to 60-30-10 rule: neutral ~60% background, tinted surfaces
+  ~30%, single violet accent ~10% (globals.css tokens, light + dark).
+- New interaction system: `.lift-hover` cards (lift + accent glow),
+  accent button glow, sidebar slide + accent bar, `animate-fade-up` page
+  transitions, `stagger` card entrances; respects reduced-motion.

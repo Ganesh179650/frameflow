@@ -5,7 +5,6 @@ import {
   projectSchema,
   taskSchema,
   reviewSchema,
-  chatSchema,
 } from "@/lib/validators";
 
 describe("registerSchema", () => {
@@ -91,9 +90,3 @@ describe("reviewSchema", () => {
   });
 });
 
-describe("chatSchema", () => {
-  it("caps message length", () => {
-    expect(chatSchema.safeParse({ message: "hi" }).success).toBe(true);
-    expect(chatSchema.safeParse({ message: "x".repeat(4001) }).success).toBe(false);
-  });
-});

@@ -18,7 +18,6 @@ const LABELS: Record<string, string> = {
   projects: "Projects",
   tasks: "Tasks",
   reviews: "UI Reviews",
-  assistant: "AI Assistant",
   settings: "Settings",
 };
 

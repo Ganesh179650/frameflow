@@ -58,7 +58,7 @@ export default function DashboardPage() {
       ) : null}
 
       {/* KPI cards */}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="stagger grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {KPIS.map((kpi) => {
           const value = summary?.kpis[kpi.key as keyof typeof summary.kpis];
           const Icon = kpi.icon;

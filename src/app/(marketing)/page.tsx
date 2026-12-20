@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   Workflow,
-  Sparkles,
-  KanbanSquare,
   MessageSquareWarning,
+  KanbanSquare,
   BarChart3,
   ShieldCheck,
   ArrowRight,
@@ -13,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
 export const metadata: Metadata = {
-  title: "Frameflow — AI-powered project & UI review management for agencies",
+  title: "Frameflow — project & UI review management for agencies",
 };
 
 const FEATURES = [
@@ -25,12 +24,7 @@ const FEATURES = [
   {
     icon: MessageSquareWarning,
     title: "UI review feedback, tamed",
-    body: "Collect design and QA feedback in one place with severity and workflow states, then turn messy comments into clean dev tickets with AI.",
-  },
-  {
-    icon: Sparkles,
-    title: "AI grounded in your data",
-    body: "Ask questions like “what's at risk this week?” and get answers built from your organisation's real projects, tasks and reviews — not guesses.",
+    body: "Collect design and QA feedback in one place with severity and workflow states, then turn messy comments into clean dev tickets.",
   },
   {
     icon: BarChart3,
@@ -51,8 +45,8 @@ const FEATURES = [
 
 const STATS = [
   { value: "14", label: "project fields tracked per engagement" },
-  { value: "3", label: "AI-powered workflows" },
-  { value: "100%", label: "of answers grounded in your data" },
+  { value: "6", label: "workflow statuses across tasks & reviews" },
+  { value: "100%", label: "of data scoped to your organisation" },
 ];
 
 export default function LandingPage() {
@@ -89,15 +83,14 @@ export default function LandingPage() {
         <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-20 sm:px-6 sm:pt-28">
           <div className="mx-auto max-w-3xl text-center">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-4 py-1.5 text-xs font-medium text-muted-foreground">
-              <Sparkles className="h-3.5 w-3.5 text-accent" />
-              AI assistant grounded in your project data
+              Built for web & UI agencies
             </div>
             <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
               Ship better UI, <span className="text-gradient-accent">faster.</span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
               Frameflow unifies clients, projects, tasks and design review feedback for web and UI
-              agencies — and an AI assistant that answers questions using your real delivery data.
+              agencies — so nothing slips through the cracks.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button size="lg" asChild>
@@ -179,10 +172,10 @@ export default function LandingPage() {
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold tracking-tight">Everything an agency needs to deliver</h2>
           <p className="mt-3 text-muted-foreground">
-            One workspace for project managers, designers and developers — with AI doing the tedious parts.
+            One workspace for project managers, designers and developers — so nothing slips through.
           </p>
         </div>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="stagger mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => (
             <Card key={f.title} className="transition-shadow hover:shadow-pop">
               <CardContent className="p-6">
@@ -215,8 +208,8 @@ export default function LandingPage() {
               },
               {
                 step: "03",
-                title: "Let AI accelerate delivery",
-                body: "Ask the assistant anything about your portfolio, turn review comments into tickets, and draft client reports instantly.",
+                title: "Close the loop with clients",
+                body: "Share review links, track resolution status, and keep every stakeholder aligned on what shipped.",
               },
             ].map((s) => (
               <div key={s.step} className="text-center">

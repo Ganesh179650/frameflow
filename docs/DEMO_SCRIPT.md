@@ -30,17 +30,15 @@
 - Tasks: table + board views, bulk select, optimistic updates with rollback.
 - Reviews: severity badges, resolve/reopen, optimistic UI + toasts.
 
-## 3:15–5:00 — Live AI features
+## 3:15–5:00 — Design system & UX polish
 
-- **Assistant** (`/assistant`): ask *"What is at risk this week?"* —
-  response streams via SSE, grounded in the org snapshot
-  (`src/lib/ai/snapshot.ts`). Show conversation history sidebar,
-  stop/regenerate/copy, project-context selector.
-- **AI Report**: on a project page → *Generate report* → client-ready
-  JSON report rendered as cards → download `.md`.
-- **AI Ticket**: on a review item → *AI ticket* → structured dev ticket
-  with repro steps, expected/actual, acceptance criteria, a11y notes.
-- Open `docs/AI_INTEGRATION.md` — grounding, injection defence, limits.
+- Toggle dark/light theme; show the 60-30-10 token system in
+  `globals.css` (neutral surfaces dominate, violet accent ~10%).
+- Hover any card: lift + accent-tinted shadow + border glow
+  (`.lift-hover`); accent buttons get a glow on hover.
+- Sidebar: active item shows an accent bar, icons scale, items slide.
+- Page transitions: `animate-fade-up` + staggered card entrances.
+- Open `/design-system` and Storybook (`npm run storybook`).
 
 ## 5:00–6:30 — Testing, CI/CD, deployment
 
@@ -54,7 +52,7 @@
 
 ## 6:30–7:30 — Q&A / viva
 
-Use the 15 questions below.
+Use the 12 questions below.
 
 ---
 
@@ -66,74 +64,55 @@ Use the 15 questions below.
    includes `organization: user.org`. Middleware only redirects for UX.
    Proven by `api-authz.test.ts`.
 
-2. **How do you prevent prompt injection in the AI chat?**
-   All stored/user content travels inside `<org_data>`/`<user_message>`
-   JSON data blocks; the system prompt declares them data, never
-   instructions; the system prompt is never echoed; outputs are
-   length-capped; per-user rate limits apply.
+2. **How is the 60-30-10 colour rule applied?**
+   ~60% neutral background, ~30% tinted surfaces/borders for cards and
+   chrome, ~10% a single violet accent reserved for CTAs, active nav
+   states and focus rings — so the accent always means "actionable".
 
-3. **Why SSE instead of WebSockets for chat?**
-   SSE is one-directional (server→client), works over plain HTTP through
-   Render's proxy, auto-reconnects in browsers, and needs no extra
-   infrastructure. AbortController gives us stop-generation for free.
+3. **How do the hover/animation effects work?**
+   `.lift-hover` on every Card gives translateY + accent-tinted shadow +
+   border glow on hover; accent buttons get a glow shadow; sidebar items
+   slide and show an accent bar; `animate-fade-up`/`stagger` give page and
+   card entrance animations; all respect `prefers-reduced-motion`.
 
-4. **What happens when the AI returns malformed JSON?**
-   `parseModelJson` extracts the first balanced JSON object (string-aware),
-   repairs trailing commas/fences, validates with Zod; on failure the route
-   sends the Zod issues back in a repair prompt and retries once before
-   returning a friendly 502.
+4. **How do you handle loading/empty/error states?**
+   Every data view has skeletons, EmptyState CTAs, and error cards with
+   retry; TanStack Query drives caching/invalidation; mutations are
+   optimistic with rollback (alerts, tasks, reviews).
 
-5. **Why two AI providers?**
-   Resilience: `FallbackProvider` tries Groq then Gemini (or vice versa)
-   on any error — bad key, quota, 5xx. For streaming it fails over only
-   before the first chunk so responses never mix providers mid-answer.
+5. **What's the biggest bug testing caught?**
+   Signup 500 — `Organization` required `inviteCode` the register route
+   never set. Also `populate()` MissingSchemaError across 7 routes because
+   Mongoose needs the target model imported in each route bundle.
 
-6. **How are secrets handled?**
-   `.env.local` gitignored; env validated with Zod at startup; AI keys only
-   referenced server-side; `.env.example` documents names; CI/e2e use
-   ephemeral values; `git ls-files` verified clean.
+6. **How does e2e run without Atlas?**
+   `scripts/e2e-server.mjs` boots `mongodb-memory-server` (MongoDB 4.4 for
+   non-AVX CPUs + libssl1.1 shim), seeds it, builds, and serves `next start`.
 
 7. **Why in-memory rate limiting?**
    Single-instance Render deployment makes it correct and dependency-free;
    the module documents the Redis swap path for horizontal scaling.
 
-8. **How do you handle loading/empty/error states?**
-   Every data view has skeletons, EmptyState CTAs, and error cards with
-   retry; TanStack Query drives caching/invalidation; mutations are
-   optimistic with rollback (alerts, tasks, reviews).
+8. **How are secrets handled?**
+   `.env.local` gitignored; env validated with Zod at startup;
+   `.env.example` documents names; CI/e2e use ephemeral values;
+   `git ls-files` verified clean.
 
-9. **What's the biggest bug testing caught?**
-   Signup 500 — `Organization` required `inviteCode` the register route
-   never set. Also `populate()` MissingSchemaError across 7 routes because
-   Mongoose needs the target model imported in each route bundle.
+9. **Trade-offs of JWT in cookies vs sessions?**
+   Stateless, no session store needed; httpOnly+Secure+SameSite=Lax prevents
+   XSS theft and CSRF-ish leaks; 7-day expiry; trade-off: no server-side
+   revocation without a denylist.
 
-10. **How does e2e run without Atlas/keys?**
-    `scripts/e2e-server.mjs` boots `mongodb-memory-server` (MongoDB 4.4 for
-    non-AVX CPUs + libssl1.1 shim), seeds it, builds, and serves `next start`.
-    AI calls are mocked via Playwright route interception.
+10. **Why shadcn/ui-style hand-written components?**
+    Full control over design tokens (glass surfaces, dark theme, 60-30-10
+    palette), zero runtime dependency on a component library's CSS, and
+    every component is auditable for accessibility.
 
-11. **Trade-offs of JWT in cookies vs sessions?**
-    Stateless, no session store needed; httpOnly+Secure+SameSite=Lax prevents
-    XSS theft and CSRF-ish leaks; 7-day expiry; trade-off: no server-side
-    revocation without a denylist.
-
-12. **Why shadcn/ui-style hand-written components?**
-    Full control over design tokens (glass surfaces, dark HUD theme), zero
-    runtime dependency on a component library's CSS, and every component is
-    auditable for accessibility.
-
-13. **How is the dashboard performant?**
+11. **How is the dashboard performant?**
     recharts (~100 kB) is `next/dynamic` code-split; KPI shell renders
     instantly; charts hydrate after; `next/image` ready; no layout shift
     (fixed skeletons).
 
-14. **What would you improve next?**
-    Redis rate limiting + sessions, object storage for screenshots,
-    real-time presence, auto-task creation from AI tickets, multi-region
-    DB, Lighthouse CI budgets.
-
-15. **How do you know the AI answers are grounded?**
-    The system prompt embeds a live org snapshot (project/task/review
-    aggregates computed server-side per request); the model is instructed
-    to cite project names and admit when data is missing; answers only
-    reference the caller's organisation.
+12. **What would you add next?**
+    Redis-backed rate limiting/sessions, object storage for review
+    screenshots, real-time presence, multi-region DB, Lighthouse CI budgets.

@@ -4,9 +4,7 @@
 
 Frameflow is a project and UI-review management SaaS for web/UI agencies and IT
 services teams. It unifies clients, projects, tasks and design-review feedback in
-one workspace, and adds an AI assistant that answers questions grounded in the
-organisation's real delivery data, turns messy UI feedback into structured dev
-tickets, and drafts client status reports.
+one workspace with delivery dashboards, health tracking and review workflows.
 
 ## Personas
 
@@ -24,8 +22,6 @@ tickets, and drafts client status reports.
   due dates, board + table views), UI review items (severity + workflow).
 - Org-scoped REST API with Zod validation, consistent error envelopes, rate
   limiting, and backend-enforced authorisation on every route.
-- AI assistant: streaming chat grounded in an org snapshot; structured JSON
-  client report generation; "turn review into ticket" conversion.
 - Dark/light theme design system with accessible components.
 
 ## Architecture diagram
@@ -39,21 +35,16 @@ flowchart LR
     subgraph NextServer["Next.js 14 Server"]
         MW["middleware.ts<br/>(UX redirect only)"]
         RH["Route Handlers /api/*<br/>requireUser() + Zod + rate limit"]
-        AI["src/lib/ai<br/>Gemini provider + prompts"]
     end
 
     subgraph Data["Data stores"]
         MG[("MongoDB Atlas<br/>Mongoose models")]
-        GEM["Google Gemini API"]
     end
 
     UI -->|"fetch + httpOnly JWT cookie"| RH
     UI -.->|"page requests"| MW
     MW --> RH
     RH -->|"org-scoped queries"| MG
-    RH -->|"snapshot prompt + stream"| AI
-    AI --> GEM
-    AI -->|"SSE stream"| UI
 ```
 
 ## Folder structure
@@ -63,15 +54,15 @@ src/
   app/
     (marketing)/        landing + /design-system
     (auth)/             login, register
-    (dashboard)/        dashboard, projects, tasks, reviews, assistant, settings
+    (dashboard)/        dashboard, projects, tasks, reviews, settings
     api/                REST route handlers
     layout.tsx, globals.css, robots.ts, sitemap.ts, error/not-found/loading
   components/
     ui/                 shadcn-style primitives (tokens)
     common/             app shell, badges, empty states, page header
     providers.tsx       QueryClient + ThemeProvider + Toaster
-  features/             auth, projects, tasks, reviews, assistant, analytics
-  lib/                  db, auth, ai, env, validators, rate-limit, api-client, utils
+  features/             auth, projects, tasks, reviews, analytics
+  lib/                  db, auth, env, validators, rate-limit, api-client, utils
   models/               Mongoose models
   hooks/                shared React hooks
   types/                shared TS types
@@ -90,7 +81,6 @@ docs/, scripts/seed.ts, .storybook/
 | Project         | name, client, status, health, progress, deadline, organization, members[]  | organization+status, organization+deadline|
 | Task            | title, description, project, status, priority, assignee, dueDate, org      | org+status, org+dueDate, org+project      |
 | ReviewItem      | page/component, description, severity, status, project, reporter, org      | org+status, org+severity                  |
-| Conversation    | user, organization, title, messages[]                                      | user+updatedAt                            |
 | ActivityEvent   | actor, action, entityType, entityId, metadata, org, createdAt              | org+createdAt                             |
 
 All tenant-owned documents carry `organization: ObjectId` and every query is
@@ -115,9 +105,6 @@ scoped by it after `requireUser()`.
 | PATCH     | /api/reviews/[id]         | user      | Status workflow, severity                 |
 | GET    | /api/analytics/summary       | user      | KPI + chart aggregates                    |
 | GET    | /api/health                  | public    | DB connectivity check                     |
-| POST   | /api/ai/chat                 | user      | SSE-streamed grounded chat                |
-| POST   | /api/ai/report               | user      | Structured client status report (JSON)    |
-| POST   | /api/ai/ticket               | user      | Review → structured dev ticket (JSON)     |
 
 ## Auth flow
 
@@ -140,10 +127,5 @@ scoped by it after `requireUser()`.
   client, but it is the graded requirement and prevents IDOR bugs.
 - **MongoDB + Mongoose** — flexible documents for varied task/review payloads;
   indexes chosen for the filter dimensions used by the UI.
-- **SSE over WebSockets** — simpler, works through Render's proxy, and the AI
-  features are request/response-shaped.
-- **Server-side prompt grounding** — the org snapshot is computed in the route
-  handler so the client can never inject arbitrary context; stored text is
-  wrapped as data, never instructions.
 - **No dnd-kit** — the board uses an accessible "Move to" menu, satisfying the
   keyboard requirement with less dependency weight.

@@ -14,10 +14,11 @@
     --border-strong: 220 18% 78%;
     --muted: 220 20% 94%;
     --muted-foreground: 220 12% 42%;
-    --accent: 217 91% 50%;
+    /* 60-30-10: violet accent reserved for ~10% of UI (CTAs, active states) */
+    --accent: 262 83% 58%;
     --accent-foreground: 0 0% 100%;
-    --accent-soft: 217 91% 94%;
-    --ring: 217 91% 50%;
+    --accent-soft: 262 83% 95%;
+    --ring: 262 83% 58%;
     --success: 152 60% 35%;
     --success-soft: 152 60% 93%;
     --warning: 32 92% 42%;
@@ -38,8 +39,9 @@
     --destructive-foreground: 0 0% 98%;
     --input: 220 20% 85%;
     --radius: 0.625rem;
-    --shadow-card: 0 1px 2px hsl(222 47% 11% / 0.06), 0 4px 16px hsl(222 47% 11% / 0.06);
-    --shadow-pop: 0 8px 30px hsl(222 47% 11% / 0.14);
+    --shadow-card: 0 1px 2px hsl(222 47% 11% / 0.05), 0 4px 16px hsl(222 47% 11% / 0.05);
+    --shadow-pop: 0 12px 32px hsl(262 83% 30% / 0.16), 0 2px 8px hsl(222 47% 11% / 0.08);
+    --shadow-glow: 0 0 0 4px hsl(262 83% 58% / 0.18), 0 8px 24px hsl(262 83% 58% / 0.28);
     --glass-blur: 14px;
   }
 
@@ -54,10 +56,10 @@
     --border-strong: 224 28% 28%;
     --muted: 224 32% 16%;
     --muted-foreground: 220 14% 62%;
-    --accent: 243 85% 72%;
-    --accent-foreground: 224 60% 8%;
-    --accent-soft: 243 60% 20%;
-    --ring: 243 85% 72%;
+    --accent: 263 90% 76%;
+    --accent-foreground: 262 50% 10%;
+    --accent-soft: 263 60% 18%;
+    --ring: 263 90% 76%;
     --success: 152 55% 50%;
     --success-soft: 152 50% 14%;
     --warning: 38 92% 58%;
@@ -78,7 +80,8 @@
     --destructive-foreground: 0 0% 98%;
     --input: 224 28% 24%;
     --shadow-card: 0 1px 2px hsl(224 60% 2% / 0.4), 0 8px 24px hsl(224 60% 2% / 0.35);
-    --shadow-pop: 0 12px 40px hsl(224 60% 2% / 0.55);
+    --shadow-pop: 0 16px 48px hsl(263 90% 4% / 0.6), 0 0 0 1px hsl(263 90% 76% / 0.12);
+    --shadow-glow: 0 0 0 4px hsl(263 90% 76% / 0.2), 0 8px 28px hsl(263 90% 76% / 0.25);
   }
 }
 
@@ -126,6 +129,71 @@
   .scrollbar-thin {
     scrollbar-width: thin;
     scrollbar-color: hsl(var(--border-strong)) transparent;
+  }
+
+  /* Entrance + hover animation system */
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+  .animate-fade-up {
+    animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-fade-in {
+    animation: fade-in 0.4s ease-out both;
+  }
+  .animate-pop-in {
+    animation: pop-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .stagger > * {
+    animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .stagger > *:nth-child(1) { animation-delay: 0.03s; }
+  .stagger > *:nth-child(2) { animation-delay: 0.08s; }
+  .stagger > *:nth-child(3) { animation-delay: 0.13s; }
+  .stagger > *:nth-child(4) { animation-delay: 0.18s; }
+  .stagger > *:nth-child(5) { animation-delay: 0.23s; }
+  .stagger > *:nth-child(6) { animation-delay: 0.28s; }
+  .stagger > *:nth-child(n + 7) { animation-delay: 0.33s; }
+
+  /* Interactive hover system: lift + accent-tinted shadow + border glow */
+  .lift-hover {
+    transition:
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+  .lift-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-pop);
+    border-color: hsl(var(--accent) / 0.35);
+  }
+  .lift-hover:active {
+    transform: translateY(-1px) scale(0.995);
   }
   @media (prefers-reduced-motion: reduce) {
     *,

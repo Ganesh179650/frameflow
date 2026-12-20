@@ -6,7 +6,6 @@ const PROTECTED_PREFIXES = [
   "/projects",
   "/tasks",
   "/reviews",
-  "/assistant",
   "/settings",
 ];
 
@@ -26,5 +25,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/projects/:path*", "/tasks/:path*", "/reviews/:path*", "/assistant/:path*", "/settings/:path*"],
+  matcher: ["/dashboard/:path*", "/projects/:path*", "/tasks/:path*", "/reviews/:path*", "/settings/:path*"],
 };

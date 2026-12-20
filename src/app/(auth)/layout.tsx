@@ -18,7 +18,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         <div className="relative space-y-4">
           <blockquote className="max-w-md text-lg font-medium leading-relaxed">
             “Frameflow kept our client projects, design feedback and developer tasks in one place —
-            and the AI assistant answers questions using our actual delivery data.”
+            and every review is tracked against your real delivery data.”
           </blockquote>
           <p className="text-sm text-muted-foreground">Delivery lead, digital agency</p>
         </div>

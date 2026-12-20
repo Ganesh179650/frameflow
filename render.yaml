@@ -16,14 +16,6 @@ services:
         sync: false
       - key: JWT_SECRET
         generateValue: true
-      - key: GEMINI_API_KEY
-        sync: false
-      - key: GEMINI_MODEL
-        value: gemini-2.5-flash
-      - key: GROQ_API_KEY
-        sync: false
-      - key: GROQ_MODEL
-        value: llama-3.3-70b-versatile
       - key: NEXT_PUBLIC_APP_URL
         sync: false
     # NOTE: after first deploy, set NEXT_PUBLIC_APP_URL to the service URL
