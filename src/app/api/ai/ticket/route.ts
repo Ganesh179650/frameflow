@@ -9,6 +9,7 @@ import { parseModelJson } from "@/lib/ai/json";
 import { rateLimit } from "@/lib/rate-limit";
 import { apiError } from "@/lib/auth";
 import { ReviewItem } from "@/models/review-item";
+import "@/models/project";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

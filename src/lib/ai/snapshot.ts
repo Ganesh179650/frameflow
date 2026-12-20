@@ -2,6 +2,7 @@ import connectDB from "@/lib/db";
 import { Project } from "@/models/project";
 import { Task } from "@/models/task";
 import { ReviewItem } from "@/models/review-item";
+import "@/models/client";
 
 export interface FleetSnapshot {
   generatedAt: string;

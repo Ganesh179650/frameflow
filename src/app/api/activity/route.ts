@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth";
 import { withDb, jsonError } from "@/lib/api-helpers";
 import { ActivityEvent } from "@/models/activity";
+import "@/models/organization";
 import { rateLimit, clientKey } from "@/lib/rate-limit";
 import { apiError } from "@/lib/auth";
 

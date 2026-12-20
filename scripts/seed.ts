@@ -3,19 +3,7 @@
  * Creates (or tops up) a demo organisation with clients, projects, tasks and
  * UI review items. Safe to run repeatedly.
  */
-import { readFileSync, existsSync } from "node:fs";
-import path from "node:path";
-
-// Load .env.local manually so this script works outside Next.js
-const envPath = path.resolve(process.cwd(), ".env.local");
-if (existsSync(envPath)) {
-  for (const line of readFileSync(envPath, "utf8").split("\n")) {
-    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
-    if (m && !line.trim().startsWith("#")) {
-      process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
-    }
-  }
-}
+import "./load-env";
 
 import mongoose from "mongoose";
 import bcrypt from "bcryptjs";

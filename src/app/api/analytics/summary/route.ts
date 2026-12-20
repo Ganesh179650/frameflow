@@ -4,6 +4,7 @@ import { withDb, jsonError } from "@/lib/api-helpers";
 import { Project } from "@/models/project";
 import { Task } from "@/models/task";
 import { ReviewItem } from "@/models/review-item";
+import "@/models/client";
 import { rateLimit, clientKey } from "@/lib/rate-limit";
 import { apiError } from "@/lib/auth";
 

@@ -3,6 +3,7 @@ import { requireUser } from "@/lib/auth";
 import { withDb, jsonError, pageParams, paginated } from "@/lib/api-helpers";
 import { ReviewItem } from "@/models/review-item";
 import { Project } from "@/models/project";
+import "@/models/organization";
 import { reviewQuerySchema, reviewSchema } from "@/lib/validators";
 import { rateLimit, clientKey } from "@/lib/rate-limit";
 import { apiError } from "@/lib/auth";

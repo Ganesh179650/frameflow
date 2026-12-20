@@ -87,3 +87,30 @@ requirement.
 **Noted for Phase 5.** Dashboard statically imports recharts (~265 kB first
 load) — will convert to next/dynamic. Tasks board fetches up to 100 rows for
 the board view; fine for seeded scale, documented as a limitation.
+
+## Phase 4–5 addendum (AI features + testing)
+
+Approach: provider abstraction (`src/lib/ai/provider.ts`) with Gemini primary
+and Groq fallback behind a composite provider; org-scoped snapshot grounding;
+SSE streaming chat; Zod-validated structured output with a JSON
+extract/repair pipeline.
+
+What AI (Devin) generated: all provider/prompt/schema/route/UI code above.
+What was reviewed: prompt-injection surface (all user/stored content wrapped
+in data tags), org scoping on every query, rate limits per user, output caps.
+
+Real bugs found during e2e:
+- Mongoose `populate()` fails with MissingSchemaError when the target model
+  file isn't imported in that route bundle — fixed by adding side-effect model
+  imports in 7 routes/libs (analytics, reviews, activity, ai/report,
+  ai/ticket, snapshot, projects/[id]).
+- Register created Organization without required `inviteCode` → 500 on every
+  signup; fixed with `generateInviteCode()`.
+- Regenerate-chat initially corrupted message history; fixed by slicing to
+  the last user message.
+- `Object.fromEntries(plainObject)` type error in snapshot aggregation.
+- Groq API key returned 401 — fallback provider correctly surfaced the error
+  as an SSE `error` event instead of crashing (design validated).
+
+Improvements: dark-theme accent lightness raised (243 75%→85% 72%) after axe
+flagged 4.38:1 contrast; CSP allows `unsafe-eval` only outside production.

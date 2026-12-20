@@ -217,8 +217,9 @@ let cached: AIProvider | null = null;
 export function getAIProvider(): AIProvider | null {
   if (cached) return cached;
   const providers: AIProvider[] = [];
-  if (env.GEMINI_API_KEY) providers.push(new GeminiProvider());
+  // Groq is preferred when configured (faster/cheaper); Gemini is the fallback.
   if (env.GROQ_API_KEY) providers.push(new GroqProvider());
+  if (env.GEMINI_API_KEY) providers.push(new GeminiProvider());
   if (providers.length === 0) return null;
   cached = providers.length === 1 ? providers[0] : new FallbackProvider(providers);
   return cached;

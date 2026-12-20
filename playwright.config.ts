@@ -18,12 +18,11 @@ export default defineConfig({
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
-  webServer: process.env.CI
-    ? undefined
-    : {
-        command: "npm run dev",
-        url: baseURL,
-        reuseExistingServer: true,
-        timeout: 120_000,
-      },
+  webServer: {
+    // Boots an in-memory MongoDB, seeds it, then starts `next dev`.
+    command: "node scripts/e2e-server.mjs",
+    url: baseURL,
+    reuseExistingServer: !process.env.CI,
+    timeout: 600_000,
+  },
 });

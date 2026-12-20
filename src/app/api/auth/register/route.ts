@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import connectDB from "@/lib/db";
 import { registerSchema } from "@/lib/validators";
 import { Organization, User } from "@/models/organization";
-import { hashPassword } from "@/lib/password";
+import { hashPassword, generateInviteCode } from "@/lib/password";
 import { signSession, sessionCookieOptions, SESSION_COOKIE } from "@/lib/jwt";
 import { serializeUser } from "@/lib/serialize";
 import { rateLimit, clientKey } from "@/lib/rate-limit";
@@ -38,7 +38,10 @@ export async function POST(request: Request) {
       return apiError("CONFLICT", "Unable to create account with these details", 409);
     }
 
-    const org = await Organization.create({ name: organizationName });
+    const org = await Organization.create({
+      name: organizationName,
+      inviteCode: generateInviteCode(),
+    });
     const passwordHash = await hashPassword(password);
     const user = await User.create({
       name,

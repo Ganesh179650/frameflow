@@ -5,6 +5,7 @@ import { Project } from "@/models/project";
 import { Client } from "@/models/client";
 import { Task } from "@/models/task";
 import { ReviewItem } from "@/models/review-item";
+import "@/models/organization"; // registers User for members populate
 import { projectPatchSchema } from "@/lib/validators";
 import { rateLimit, clientKey } from "@/lib/rate-limit";
 import { apiError } from "@/lib/auth";

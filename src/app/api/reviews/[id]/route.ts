@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requireUser, notFound } from "@/lib/auth";
 import { withDb, jsonError, parseJson } from "@/lib/api-helpers";
 import { ReviewItem } from "@/models/review-item";
+import "@/models/organization";
 import { reviewPatchSchema } from "@/lib/validators";
 import { rateLimit, clientKey } from "@/lib/rate-limit";
 import { apiError } from "@/lib/auth";

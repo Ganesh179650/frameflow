@@ -11,6 +11,7 @@ import { apiError } from "@/lib/auth";
 import { Project } from "@/models/project";
 import { Task } from "@/models/task";
 import { ReviewItem } from "@/models/review-item";
+import "@/models/client";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
